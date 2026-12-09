@@ -1375,6 +1375,10 @@
       );
     }
 
+    return fetchWithRetry_(apiUrl, fnName, args, 1);
+  }
+
+  function fetchWithRetry_(apiUrl, fnName, args, retriesLeft) {
     return new Promise((resolve, reject) => {
       let settled = false;
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -1382,9 +1386,17 @@
         if (!settled) {
           settled = true;
           if (controller) controller.abort();
-          reject(new Error('Koneksi ke server Apps Script timeout (45 detik). Pastikan Code.gs terbaru sudah di-deploy dengan "Execute as: Me" & "Who has access: Anyone".'));
+          if (retriesLeft > 0) {
+            fetchWithRetry_(apiUrl, fnName, args, retriesLeft - 1).then(resolve).catch(reject);
+          } else {
+            reject(
+              new Error(
+                'Koneksi ke server Apps Script (script.googleusercontent.com) timeout. Jika menggunakan WiFi/ISP dengan IPv6 bermasalah, coba ganti jaringan/DNS (1.1.1.1) atau matikan IPv6 di pengaturan WiFi.'
+              )
+            );
+          }
         }
-      }, 45000);
+      }, 18000);
 
       fetch(apiUrl, {
         method: 'POST',
@@ -1421,6 +1433,10 @@
           if (!settled) {
             settled = true;
             clearTimeout(timer);
+            if (retriesLeft > 0 && err && err.name === 'AbortError') {
+              fetchWithRetry_(apiUrl, fnName, args, retriesLeft - 1).then(resolve).catch(reject);
+              return;
+            }
             reject(new Error(err && err.message ? err.message : String(err)));
           }
         });
