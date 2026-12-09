@@ -475,13 +475,13 @@
                   </div>
                 </div>
 
-                <!-- Camera Selector -->
-                <div class="mb-3 flex items-center gap-2">
-                  <select id="camera-select" onchange="switchSelectedCamera()" class="flex-1 text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="">Pilih Kamera (Otomatis Belakang / Webcam)</option>
-                  </select>
-                  <button onclick="refreshCameraList()" title="Muat Ulang Daftar Kamera" class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition">
-                    <i class="fa-solid fa-rotate"></i>
+                <!-- Mode Kamera Bawaan HP (Belakang / Depan) -->
+                <div class="mb-3 flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                  <span id="camera-mode-label" class="text-xs font-bold text-slate-700">
+                    <i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP
+                  </span>
+                  <button type="button" onclick="toggleCameraFacing()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
+                    <i class="fa-solid fa-camera-rotate mr-1"></i>Balik Kamera
                   </button>
                 </div>
 
@@ -1303,6 +1303,8 @@
 
   let html5QrCode = null;
   let isCameraRunning = false;
+  let isCameraBusy = false;
+  let currentFacingMode = 'environment'; // Paksa kamera belakang bawaan HP
   let isProcessingScan = false;
   let lastScannedCode = '';
   let lastScannedTime = 0;
@@ -1793,77 +1795,116 @@
   }
 
   async function refreshCameraList() {
-    const select = document.getElementById('camera-select');
-    if (typeof Html5Qrcode === 'undefined') return;
-    try {
-      const devices = await Html5Qrcode.getCameras();
-      select.innerHTML = '';
-      if (!devices || devices.length === 0) {
-        select.innerHTML = '<option value="">Kamera tidak ditemukan</option>';
-        return;
-      }
-      devices.forEach((cam, idx) => {
-        const opt = document.createElement('option');
-        opt.value = cam.id;
-        opt.textContent = cam.label || `Kamera ${idx + 1}`;
-        select.appendChild(opt);
-      });
-      // Prioritaskan kamera belakang (back / environment) jika ada
-      const backCam = devices.find((d) => /back|rear|environment/i.test(d.label || ''));
-      if (backCam) select.value = backCam.id;
-    } catch (err) {
-      select.innerHTML = '<option value="">Izinkan akses kamera di browser</option>';
+    // Tidak perlu enumerasi multi-lensa karena langsung memaksa kamera bawaan HP (facingMode)
+    updateCameraModeLabel();
+  }
+
+  function updateCameraModeLabel() {
+    const lbl = document.getElementById('camera-mode-label');
+    if (!lbl) return;
+    if (currentFacingMode === 'environment') {
+      lbl.innerHTML = '<i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP';
+    } else {
+      lbl.innerHTML = '<i class="fa-solid fa-user text-indigo-600 mr-1.5"></i>Mode: Kamera Depan HP';
     }
   }
 
   async function startQrScanner() {
-    if (isCameraRunning) return;
-    const select = document.getElementById('camera-select');
-    const cameraId = select.value;
+    if (isCameraRunning || isCameraBusy) return;
+    if (typeof Html5Qrcode === 'undefined') {
+      Swal.fire('Scanner Belum Siap', 'Library kamera masih dimuat, tunggu 2 detik lalu coba lagi.', 'info');
+      return;
+    }
+
+    isCameraBusy = true;
+    const btnStart = document.getElementById('btn-start-cam');
+    if (btnStart) btnStart.disabled = true;
 
     try {
+      // Pastikan instance sebelumnya benar-benar berhenti sebelum start ulang
+      if (html5QrCode) {
+        try {
+          if (html5QrCode.isScanning) {
+            await html5QrCode.stop();
+          }
+          await html5QrCode.clear();
+        } catch (cleanupErr) {
+          // Buat ulang instance baru jika clear gagal
+          html5QrCode = null;
+        }
+      }
       if (!html5QrCode) {
         html5QrCode = new Html5Qrcode('qr-reader');
       }
+
       document.getElementById('camera-placeholder').classList.add('hidden');
       const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1.333 };
-      const cameraConfig = cameraId ? cameraId : { facingMode: 'environment' };
 
-      await html5QrCode.start(
-        cameraConfig,
-        config,
-        (decodedText) => {
-          onQrDetected(decodedText);
-        },
-        () => {}
-      );
+      try {
+        await html5QrCode.start(
+          { facingMode: currentFacingMode },
+          config,
+          (decodedText) => {
+            onQrDetected(decodedText);
+          },
+          () => {}
+        );
+      } catch (exactErr) {
+        // Fallback ke kamera default perangkat (mis. webcam laptop yang tidak punya facingMode)
+        await html5QrCode.start(
+          { facingMode: 'user' },
+          config,
+          (decodedText) => {
+            onQrDetected(decodedText);
+          },
+          () => {}
+        );
+      }
 
       isCameraRunning = true;
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
-      refreshCameraList();
+      updateCameraModeLabel();
     } catch (err) {
+      isCameraRunning = false;
       document.getElementById('camera-placeholder').classList.remove('hidden');
       Swal.fire(
         'Kamera Gagal Dibuka',
-        'Pastikan izin kamera diberikan dan halaman diakses melalui HTTPS. Detail: ' + err,
+        'Pastikan izin kamera diberikan di browser HP dan halaman diakses melalui HTTPS. Detail: ' + (err && err.message ? err.message : err),
         'warning'
       );
+    } finally {
+      isCameraBusy = false;
+      if (btnStart) btnStart.disabled = false;
     }
   }
 
   async function stopQrScanner() {
-    if (!html5QrCode || !isCameraRunning) return;
+    if (isCameraBusy) return;
+    isCameraBusy = true;
     try {
-      await html5QrCode.stop();
-    } catch (e) {}
-    isCameraRunning = false;
-    document.getElementById('btn-start-cam').classList.remove('hidden');
-    document.getElementById('btn-stop-cam').classList.add('hidden');
-    document.getElementById('camera-placeholder').classList.remove('hidden');
+      if (html5QrCode) {
+        try {
+          if (html5QrCode.isScanning) {
+            await html5QrCode.stop();
+          }
+        } catch (e) {}
+        try {
+          await html5QrCode.clear();
+        } catch (e) {}
+      }
+    } finally {
+      isCameraRunning = false;
+      isCameraBusy = false;
+      document.getElementById('btn-start-cam').classList.remove('hidden');
+      document.getElementById('btn-stop-cam').classList.add('hidden');
+      document.getElementById('camera-placeholder').classList.remove('hidden');
+    }
   }
 
-  async function switchSelectedCamera() {
+  async function toggleCameraFacing() {
+    currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+    updateCameraModeLabel();
     if (isCameraRunning) {
       await stopQrScanner();
       await startQrScanner();
@@ -3128,7 +3169,7 @@
     try {
       const res = await runGas('saveAdminSettings', APP_STATE.adminPin, newSettings, newPin);
       hideLoader();
-      if (res.success) {
+      if (res && res.success) {
         if (res.pinChanged && newPin) {
           APP_STATE.adminPin = newPin;
           safeSessionSet('ABSENSI_ADMIN_PIN', newPin);
@@ -3140,11 +3181,13 @@
         APP_STATE.config.logoSekolah = newSettings.Logo_Sekolah;
         APP_STATE.config.namaKepsek = newSettings.Nama_Kepsek;
         APP_STATE.config.nipKepsek = newSettings.NIP_Kepsek;
-        APP_STATE.config.jamMasukBatas = newSettings.Jam_Masuk_Batas;
-        APP_STATE.config.jamPulangMinimal = newSettings.Jam_Pulang_Minimal;
+        APP_STATE.config.jamMasukBatas = res.savedJamMasuk || newSettings.Jam_Masuk_Batas;
+        APP_STATE.config.jamPulangMinimal = res.savedJamPulang || newSettings.Jam_Pulang_Minimal;
         applyConfigToUI();
         document.getElementById('set-new-pin').value = '';
         Swal.fire('Berhasil!', res.message, 'success');
+      } else {
+        Swal.fire('Gagal Menyimpan', (res && res.message) || 'Pengaturan gagal disimpan ke Spreadsheet.', 'error');
       }
     } catch (err) {
       hideLoader();
