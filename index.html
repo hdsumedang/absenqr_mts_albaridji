@@ -534,8 +534,8 @@
                     </div>
                   </div>
                   <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
-                    <input type="checkbox" id="chk-usb-autofocus" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-                    Auto-Focus
+                    <input type="checkbox" id="chk-usb-autofocus" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                    Auto-Focus USB
                   </label>
                 </div>
 
@@ -1782,7 +1782,11 @@
     } else if (viewName === 'settings') {
       loadAdminSettings();
     } else if (viewName === 'scanner') {
-      if (document.getElementById('chk-usb-autofocus').checked) {
+      if (
+        document.getElementById('chk-usb-autofocus').checked &&
+        !isCameraRunning &&
+        window.innerWidth >= 1024
+      ) {
         setTimeout(() => document.getElementById('input-nisn-scan').focus(), 150);
       }
     }
@@ -1795,7 +1799,7 @@
    */
   function setupUsbAutofocusListener() {
     document.addEventListener('click', (e) => {
-      if (APP_STATE.currentView !== 'scanner') return;
+      if (APP_STATE.currentView !== 'scanner' || isCameraRunning || window.innerWidth < 1024) return;
       const chk = document.getElementById('chk-usb-autofocus');
       if (!chk || !chk.checked) return;
       const tag = (e.target.tagName || '').toLowerCase();
@@ -1876,6 +1880,11 @@
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
       updateCameraModeLabel();
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      const resWrap = document.getElementById('scan-result-container');
+      if (resWrap) resWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (err) {
       isCameraRunning = false;
       document.getElementById('camera-placeholder').classList.remove('hidden');
@@ -1932,7 +1941,7 @@
     }
     lastScannedCode = code;
     lastScannedTime = now;
-    processScanCode(code);
+    processScanCode(code, false);
   }
 
   function handleManualNisnSubmit(e) {
@@ -1941,12 +1950,21 @@
     const nisn = input.value.trim();
     if (!nisn) return;
     input.value = '';
-    processScanCode(nisn);
+    processScanCode(nisn, true);
   }
 
-  async function processScanCode(nisn) {
+  async function processScanCode(nisn, fromManualInput = false) {
     if (isProcessingScan) return;
     isProcessingScan = true;
+
+    // Jika scan dari kamera, pastikan keyboard HP tidak muncul & layar tetap fokus ke kamera + notif
+    if (!fromManualInput) {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      const resBox = document.getElementById('scan-result-container');
+      if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     const container = document.getElementById('scan-result-card');
     const emptyEl = document.getElementById('scan-result-empty');
@@ -1988,8 +2006,11 @@
       });
     } finally {
       isProcessingScan = false;
-      if (APP_STATE.currentView === 'scanner' && document.getElementById('chk-usb-autofocus').checked) {
+      if (fromManualInput && APP_STATE.currentView === 'scanner' && document.getElementById('chk-usb-autofocus').checked && !isCameraRunning) {
         document.getElementById('input-nisn-scan').focus();
+      } else if (!fromManualInput) {
+        const resBox = document.getElementById('scan-result-container');
+        if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
   }
