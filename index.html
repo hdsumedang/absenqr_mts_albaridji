@@ -282,16 +282,20 @@
 
     .print-cards-grid {
       display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 12px !important;
-      justify-items: center !important;
+      grid-template-columns: repeat(3, 5.4cm) !important;
+      gap: 8mm !important;
+      justify-content: center !important;
     }
 
     .id-card {
       box-shadow: none !important;
       border: 1.5px solid #94a3b8 !important;
-      width: 100% !important;
-      max-width: 88mm !important;
+      width: 5.4cm !important;
+      height: 8.5cm !important;
+      max-width: 5.4cm !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
     }
 
     .print-report-table {
@@ -321,9 +325,6 @@
     <div class="bg-white rounded-2xl px-7 py-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-100 max-w-xs text-center">
       <div class="loader-spin"></div>
       <p id="loader-text" class="text-sm font-semibold text-slate-700">Memproses data...</p>
-      <button id="btn-cancel-loader" type="button" onclick="hideLoader()" class="hidden mt-1 text-xs font-bold text-rose-600 hover:underline">
-        Tutup Loading
-      </button>
     </div>
   </div>
 
@@ -475,6 +476,20 @@
                   </div>
                 </div>
 
+                <!-- Notif Loading & Hasil Scan Instan (Tepat di atas Balik Kamera) -->
+                <div id="scan-result-container" class="mb-3">
+                  <div id="scan-result-empty" class="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-left">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-user-check text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-bold text-slate-700 text-xs">Menunggu Scan Siswa...</p>
+                      <p class="text-[11px] text-slate-400 truncate">Status loading & hasil scan ceklis hijau tampil di sini.</p>
+                    </div>
+                  </div>
+                  <div id="scan-result-card" class="hidden"></div>
+                </div>
+
                 <!-- Mode Kamera Bawaan HP (Belakang / Depan) -->
                 <div class="mb-3 flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                   <span id="camera-mode-label" class="text-xs font-bold text-slate-700">
@@ -534,20 +549,8 @@
               </div>
             </div>
 
-            <!-- Right: Instant Scan Result & Recent Live Feed -->
+            <!-- Right: Recent Live Feed -->
             <div class="lg:col-span-5 space-y-5">
-              <!-- Pop-up Kartu Hasil Scan Instan -->
-              <div id="scan-result-container" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 min-h-[210px] flex flex-col justify-center">
-                <div id="scan-result-empty" class="text-center py-6">
-                  <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
-                    <i class="fa-solid fa-user-check text-2xl"></i>
-                  </div>
-                  <p class="font-bold text-slate-700 text-sm">Menunggu Scan Siswa...</p>
-                  <p class="text-xs text-slate-400 mt-1">Kartu informasi siswa akan muncul instan di sini setelah QR Code terbaca.</p>
-                </div>
-                <div id="scan-result-card" class="hidden"></div>
-              </div>
-
               <!-- Aktivitas Scan Terbaru Hari Ini -->
               <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
                 <div class="flex items-center justify-between mb-3">
@@ -1398,7 +1401,7 @@
             );
           }
         }
-      }, 18000);
+      }, 10000);
 
       fetch(apiUrl, {
         method: 'POST',
@@ -1448,12 +1451,11 @@
   function showLoader(text = 'Memproses data...') {
     document.getElementById('loader-text').textContent = text;
     const el = document.getElementById('global-loader');
-    const cancelBtn = document.getElementById('btn-cancel-loader');
-    if (cancelBtn) cancelBtn.classList.add('hidden');
     if (loaderCancelTimer) clearTimeout(loaderCancelTimer);
+    // Otomatis tutup jika ada proses yang menggantung >22 detik
     loaderCancelTimer = setTimeout(() => {
-      if (cancelBtn) cancelBtn.classList.remove('hidden');
-    }, 7000);
+      hideLoader();
+    }, 22000);
     el.classList.remove('hidden');
     el.classList.add('flex');
   }
@@ -1463,8 +1465,6 @@
       clearTimeout(loaderCancelTimer);
       loaderCancelTimer = null;
     }
-    const cancelBtn = document.getElementById('btn-cancel-loader');
-    if (cancelBtn) cancelBtn.classList.add('hidden');
     const el = document.getElementById('global-loader');
     el.classList.add('hidden');
     el.classList.remove('flex');
@@ -1706,28 +1706,31 @@
     const pin = document.getElementById('input-admin-pin').value.trim();
     if (!pin) return;
 
+    let verifiedSuccess = false;
     showLoader('Memverifikasi PIN Admin...');
     try {
       const res = await runGas('verifyAdminPin', pin);
-      hideLoader();
-      if (res.success) {
+      if (res && res.success) {
+        verifiedSuccess = true;
         APP_STATE.adminPin = pin;
         safeSessionSet('ABSENSI_ADMIN_PIN', pin);
         closeModal('modal-pin');
         updateAdminAuthUI();
         toast('success', 'Akses Admin dibuka');
-        if (APP_STATE.pendingView) {
-          const target = APP_STATE.pendingView;
-          APP_STATE.pendingView = null;
-          navigateTo(target);
-        }
       } else {
         playSound('error');
-        Swal.fire('PIN Salah', res.message, 'error');
+        Swal.fire('PIN Salah', (res && res.message) || 'PIN Admin salah.', 'error');
       }
     } catch (err) {
-      hideLoader();
       Swal.fire('Error', err.message, 'error');
+    } finally {
+      hideLoader();
+    }
+
+    if (verifiedSuccess && APP_STATE.pendingView) {
+      const target = APP_STATE.pendingView;
+      APP_STATE.pendingView = null;
+      navigateTo(target);
     }
   }
 
@@ -2731,65 +2734,195 @@
     const qrContainer = document.getElementById(qrDivId);
     const qrCanvas = qrContainer ? qrContainer.querySelector('canvas') : null;
     const qrImg = qrContainer ? qrContainer.querySelector('img') : null;
+    const qrSource = qrCanvas || qrImg;
 
+    // Ukuran cetak presisi 5,4 cm x 8,5 cm @ 300 DPI = 638 x 1004 px
+    const W = 638;
+    const H = 1004;
     const canvas = document.createElement('canvas');
-    canvas.width = 620;
-    canvas.height = 840;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Background putih
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const drawRoundRect = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    };
 
-    // Header gradient
-    const grad = ctx.createLinearGradient(0, 0, 620, 170);
-    grad.addColorStop(0, '#4f46e5');
-    grad.addColorStop(1, '#0ea5e9');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 620, 165);
+    const wrapCenterText = (text, cx, startY, maxWidth, lineHeight, maxLines) => {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let y = startY;
+      let linesDrawn = 0;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, cx, y);
+          line = words[i];
+          y += lineHeight;
+          linesDrawn++;
+          if (maxLines && linesDrawn >= maxLines - 1) break;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, cx, y);
+    };
 
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.fillText('KARTU ABSENSI PELAJAR', 310, 52);
-    ctx.font = 'bold 30px sans-serif';
-    ctx.fillText((APP_STATE.config.namaSekolah || 'SEKOLAH').substring(0, 32), 310, 98);
-    ctx.font = '18px sans-serif';
-    ctx.fillText((APP_STATE.config.alamatSekolah || '').substring(0, 48), 310, 134);
+    const renderAndSave = (logoImgEl) => {
+      // Background kartu putih bersih
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
 
-    // Info Siswa
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 30px sans-serif';
-    ctx.fillText(s.nama.substring(0, 28), 310, 240);
-    ctx.fillStyle = '#4f46e5';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText(`Kelas ${s.kelas}`, 310, 282);
-    ctx.fillStyle = '#475569';
-    ctx.font = '22px monospace';
-    ctx.fillText(`NISN: ${s.nisn}`, 310, 322);
+      // Header gradient (tinggi 250px)
+      const grad = ctx.createLinearGradient(0, 0, W, 250);
+      grad.addColorStop(0, '#4f46e5');
+      grad.addColorStop(0.55, '#6366f1');
+      grad.addColorStop(1, '#0ea5e9');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 250);
 
-    // Kotak QR
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(150, 365, 320, 320);
+      const schoolName = APP_STATE.config.namaSekolah || 'MTS AL BARIDJI';
+      const npsn = APP_STATE.config.npsn || '69928101';
+      const nsm = APP_STATE.config.nsm || '121232110064';
+      const addr =
+        APP_STATE.config.alamatSekolah ||
+        'Jl. Genteng Km. 3, Dusun Cibogo 1 RT 03/RW 04, Desa Sukasari, Kecamatan Sukasari, Kabupaten Sumedang, Jawa Barat';
 
-    const drawQrAndSave = (source) => {
-      if (source) ctx.drawImage(source, 170, 385, 280, 280);
+      if (logoImgEl) {
+        ctx.fillStyle = '#ffffff';
+        drawRoundRect(36, 32, 92, 92, 16);
+        ctx.fill();
+        ctx.drawImage(logoImgEl, 44, 40, 76, 76);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 17px sans-serif';
+        ctx.fillText('KARTU ABSENSI PELAJAR', 146, 54);
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText(schoolName.substring(0, 24), 146, 92);
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(`NPSN: ${npsn} | NSM: ${nsm}`, 146, 120);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('KARTU ABSENSI PELAJAR', W / 2, 54);
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(schoolName.substring(0, 28), W / 2, 94);
+        ctx.font = 'bold 17px sans-serif';
+        ctx.fillText(`NPSN: ${npsn} | NSM: ${nsm}`, W / 2, 124);
+      }
+
+      // Alamat Madrasah (2 baris di bawah header)
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.textAlign = 'center';
+      ctx.font = '15px sans-serif';
+      wrapCenterText(addr, W / 2, 178, W - 56, 22, 3);
+
+      // Kotak Info Siswa
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      drawRoundRect(36, 286, W - 72, 152, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Avatar Inisial
+      const initials = s.nama
+        .split(' ')
+        .slice(0, 2)
+        .map((w) => w[0] || '')
+        .join('')
+        .toUpperCase();
+      ctx.fillStyle = '#4f46e5';
+      ctx.beginPath();
+      ctx.arc(102, 362, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(initials, 102, 372);
+
+      // Nama, Kelas, NISN
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(s.nama.substring(0, 24), 162, 336);
+      ctx.fillStyle = '#4f46e5';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(`Kelas ${s.kelas}`, 162, 372);
+      ctx.fillStyle = '#475569';
+      ctx.font = '20px monospace';
+      ctx.fillText(`NISN: ${s.nisn}`, 162, 408);
+
+      // Kotak QR Code di tengah (360 x 360)
+      const qrBoxSize = 360;
+      const qrBoxX = (W - qrBoxSize) / 2;
+      const qrBoxY = 486;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      drawRoundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      if (qrSource) {
+        ctx.drawImage(qrSource, qrBoxX + 24, qrBoxY + 24, qrBoxSize - 48, qrBoxSize - 48);
+      }
+
+      // Footer
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#64748b';
-      ctx.font = '18px sans-serif';
-      ctx.fillText('Scan QR Code ini pada mesin absensi sekolah', 310, 745);
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('Scan QR Code ini pada mesin absensi madrasah', W / 2, 912);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('Ukuran Cetak: 5,4 cm x 8,5 cm', W / 2, 948);
+
+      // Border luar tipis
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, W - 2, H - 2);
 
       const link = document.createElement('a');
-      link.download = `Kartu_QR_${s.nisn}_${s.nama.replace(/\s+/g, '_')}.png`;
+      link.download = `Kartu_QR_${s.nisn}_${s.nama.replace(/\s+/g, '_')}_5.4x8.5cm.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     };
 
-    if (qrCanvas) {
-      drawQrAndSave(qrCanvas);
-    } else if (qrImg) {
-      drawQrAndSave(qrImg);
-    }
+    const logoUrl = APP_STATE.config.logoSekolah || 'https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL';
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    let done = false;
+    const finishWithoutLogo = () => {
+      if (!done) {
+        done = true;
+        renderAndSave(null);
+      }
+    };
+    const logoTimer = setTimeout(finishWithoutLogo, 2000);
+    img.onload = () => {
+      if (!done) {
+        done = true;
+        clearTimeout(logoTimer);
+        renderAndSave(img);
+      }
+    };
+    img.onerror = () => {
+      clearTimeout(logoTimer);
+      finishWithoutLogo();
+    };
+    img.src = logoUrl;
   }
 
   function printIdCardsNow() {
