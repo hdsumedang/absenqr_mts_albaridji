@@ -997,6 +997,14 @@
                     </button>
                   </div>
                 </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50/70 border border-sky-200 rounded-xl p-3">
+                  <div class="text-[11px] text-sky-900">
+                    <strong>Bot Interaktif Orang Tua:</strong> Aktifkan Webhook agar perintah <code>/start</code>, <code>/id</code>, <code>/cek</code>, <code>/rekap</code>, <code>/izin</code> otomatis dibalas oleh bot.
+                  </div>
+                  <button type="button" onclick="activateTelegramWebhook()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
+                    <i class="fa-solid fa-satellite-dish mr-1.5"></i>Aktifkan Webhook Bot
+                  </button>
+                </div>
                 <p class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   Placeholder template yang didukung: <code>{NAMA_SEKOLAH}</code>, <code>{NAMA_ORTU}</code>, <code>{NAMA_SISWA}</code>, <code>{NISN}</code>, <code>{KELAS}</code>, <code>{TANGGAL}</code>, <code>{JAM}</code>, <code>{STATUS}</code>. Mendukung tag HTML <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>.
                 </p>
@@ -3369,6 +3377,24 @@
     } catch (err) {
       hideLoader();
       Swal.fire('Error', err.message, 'error');
+    }
+  }
+
+  async function activateTelegramWebhook() {
+    const apiUrl = String(window.GAS_API_URL || '').trim();
+    const webhookUrl = apiUrl && apiUrl !== 'URL_WEB_APP_GAS_ANDA' ? apiUrl : '';
+    showLoader('Mengaktifkan Webhook & Menu Bot Telegram...');
+    try {
+      const res = await runGas('registerTelegramWebhook', APP_STATE.adminPin, webhookUrl);
+      if (res && res.success) {
+        Swal.fire('Webhook Aktif!', res.message, 'success');
+      } else {
+        Swal.fire('Gagal Mengaktifkan Webhook', (res && res.message) || 'Terjadi kesalahan.', 'warning');
+      }
+    } catch (err) {
+      Swal.fire('Error', err.message, 'error');
+    } finally {
+      hideLoader();
     }
   }
 </script>
