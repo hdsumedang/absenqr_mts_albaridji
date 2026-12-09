@@ -1238,9 +1238,8 @@
     </div>
   </div>
 
-    <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT (WAJIB DIISI UNTUK GITHUB PAGES) -->
+    <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT -->
   <script>
-    // Ganti dengan URL Web App GAS Anda yang berakhiran /exec
     window.GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwHCQHdGeW0V95PQRFXDI2a6s6QYEAP16oJspVJIF3Y8jXgsTcAGLKLLF66CYAPnnU_/exec';
   </script>
 <script>
@@ -1328,11 +1327,11 @@
             settled = true;
             reject(
               new Error(
-                'Permintaan ke server melebihi batas waktu (25 detik). Pastikan Web App sudah di-deploy ulang dengan versi terbaru.'
+                'Permintaan ke server melebihi batas waktu (45 detik). Pastikan Web App sudah di-deploy ulang dengan versi terbaru.'
               )
             );
           }
-        }, 25000);
+        }, 45000);
 
         try {
           const runner = google.script.run
@@ -1383,9 +1382,9 @@
         if (!settled) {
           settled = true;
           if (controller) controller.abort();
-          reject(new Error('Koneksi ke server Apps Script timeout (25 detik). Periksa internet atau URL Web App Anda.'));
+          reject(new Error('Koneksi ke server Apps Script timeout (45 detik). Pastikan Code.gs terbaru sudah di-deploy dengan "Execute as: Me" & "Who has access: Anyone".'));
         }
-      }, 25000);
+      }, 45000);
 
       fetch(apiUrl, {
         method: 'POST',
