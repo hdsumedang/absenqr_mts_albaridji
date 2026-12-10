@@ -568,22 +568,20 @@
                   <div id="scan-result-card" class="hidden"></div>
                 </div>
 
-                <!-- Mode Kamera Bawaan HP (Belakang / Depan) -->
-                <div
-                  class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                  <span id="camera-mode-label" class="text-xs font-bold text-slate-700">
-                    <i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP
-                  </span>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()"
-                      class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
-                      <i class="fa-solid fa-magnifying-glass-plus mr-1 text-indigo-600"></i>1.5x
-                    </button>
-                    <button type="button" onclick="toggleCameraFacing()"
-                      class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
-                      <i class="fa-solid fa-camera-rotate mr-1"></i>Balik Kamera
-                    </button>
-                  </div>
+                <!-- Pilih Kamera (Belakang / Depan / Webcam) -->
+                <div class="mb-3 flex items-center gap-2">
+                  <select id="camera-select" onchange="switchSelectedCamera()"
+                    class="flex-1 text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">Pilih Kamera (Otomatis Belakang / Webcam)</option>
+                  </select>
+                  <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()" title="Zoom Kamera"
+                    class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 hover:bg-slate-100 transition shrink-0">
+                    <i class="fa-solid fa-magnifying-glass-plus mr-1 text-indigo-600"></i>1x
+                  </button>
+                  <button type="button" onclick="refreshCameraList()" title="Muat Ulang Daftar Kamera"
+                    class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition shrink-0">
+                    <i class="fa-solid fa-rotate"></i>
+                  </button>
                 </div>
 
                 <!-- QR Reader Viewport -->
@@ -2011,17 +2009,26 @@
   }
 
   async function refreshCameraList() {
-    // Tidak perlu enumerasi multi-lensa karena langsung memaksa kamera bawaan HP (facingMode)
-    updateCameraModeLabel();
-  }
-
-  function updateCameraModeLabel() {
-    const lbl = document.getElementById('camera-mode-label');
-    if (!lbl) return;
-    if (currentFacingMode === 'environment') {
-      lbl.innerHTML = '<i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP';
-    } else {
-      lbl.innerHTML = '<i class="fa-solid fa-user text-indigo-600 mr-1.5"></i>Mode: Kamera Depan HP';
+    const select = document.getElementById('camera-select');
+    if (!select || typeof Html5Qrcode === 'undefined') return;
+    try {
+      const devices = await Html5Qrcode.getCameras();
+      select.innerHTML = '';
+      if (!devices || devices.length === 0) {
+        select.innerHTML = '<option value="">Kamera tidak ditemukan</option>';
+        return;
+      }
+      devices.forEach((cam, idx) => {
+        const opt = document.createElement('option');
+        opt.value = cam.id;
+        opt.textContent = cam.label || `Kamera ${idx + 1}`;
+        select.appendChild(opt);
+      });
+      // Prioritaskan kamera belakang (back / rear / environment)
+      const backCam = devices.find((d) => /back|rear|environment/i.test(d.label || ''));
+      if (backCam) select.value = backCam.id;
+    } catch (err) {
+      select.innerHTML = '<option value="">Izinkan akses kamera di browser</option>';
     }
   }
 
@@ -2074,50 +2081,29 @@
         html5QrCode = new Html5Qrcode('qr-reader');
       }
 
-      document.getElementById('camera-placeholder').classList.add('hidden');
-      // Config standar kompatibel 100% dengan semua HP Android & iOS (tanpa videoConstraints yang bikin blank)
-      const config = {
-        fps: 12,
-        qrbox: { width: 230, height: 230 },
-        experimentalFeatures: {
-          useBarCodeDetectorIfSupported: true
-        }
-      };
+      const select = document.getElementById('camera-select');
+      const cameraId = select ? select.value : '';
+      const cameraConfig = cameraId ? cameraId : { facingMode: 'environment' };
 
-      try {
-        await withTimeout_(
-          html5QrCode.start(
-            { facingMode: currentFacingMode },
-            config,
-            (decodedText) => {
-              onQrDetected(decodedText);
-            },
-            () => {}
-          ),
-          10000
-        );
-      } catch (exactErr) {
-        forceCleanupCameraDom_();
-        html5QrCode = new Html5Qrcode('qr-reader');
-        // Fallback ke kamera default perangkat (mis. webcam laptop)
-        await withTimeout_(
-          html5QrCode.start(
-            { facingMode: 'user' },
-            { fps: 12, qrbox: { width: 230, height: 230 } },
-            (decodedText) => {
-              onQrDetected(decodedText);
-            },
-            () => {}
-          ),
-          10000
-        );
-      }
+      document.getElementById('camera-placeholder').classList.add('hidden');
+      const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1.333 };
+
+      await withTimeout_(
+        html5QrCode.start(
+          cameraConfig,
+          config,
+          (decodedText) => {
+            onQrDetected(decodedText);
+          },
+          () => {}
+        ),
+        10000
+      );
 
       isCameraRunning = true;
-      setTimeout(() => applyCameraAutoFocus_(), 350);
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
-      updateCameraModeLabel();
+      refreshCameraList();
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
@@ -2137,7 +2123,7 @@
     }
   }
 
-  let currentCameraZoom = 1.5;
+  let currentCameraZoom = 1.0;
 
   async function applyCameraAutoFocus_() {
     try {
@@ -2146,28 +2132,11 @@
       const track = video.srcObject.getVideoTracks()[0];
       if (!track || typeof track.getCapabilities !== 'function') return;
       const caps = track.getCapabilities();
-      const advanced = [];
-      if (caps.focusMode && caps.focusMode.includes('continuous')) {
-        advanced.push({ focusMode: 'continuous' });
-      }
-      if (caps.zoom && currentFacingMode === 'environment') {
+      if (caps.zoom) {
         const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, currentCameraZoom));
-        advanced.push({ zoom: z });
+        await track.applyConstraints({ advanced: [{ zoom: z }] });
       }
-      if (advanced.length > 0) {
-        await track.applyConstraints({ advanced });
-      }
-      // Ketuk area kamera untuk memicu fokus ulang instan
-      video.onclick = async () => {
-        try {
-          if (caps.focusMode && caps.focusMode.includes('single-shot')) {
-            await track.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
-          } else if (caps.focusMode && caps.focusMode.includes('continuous')) {
-            await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-          }
-        } catch (e) { }
-      };
-    } catch (e) { }
+    } catch (e) {}
   }
 
   async function cycleCameraZoom() {
@@ -2216,9 +2185,7 @@
     }
   }
 
-  async function toggleCameraFacing() {
-    currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
-    updateCameraModeLabel();
+  async function switchSelectedCamera() {
     if (isCameraRunning) {
       await stopQrScanner();
       await startQrScanner();
