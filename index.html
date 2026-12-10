@@ -677,17 +677,25 @@
 
           <!-- Live Feed Table -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 Live Feed Aktivitas Absensi Hari Ini
               </h3>
-              <span id="livefeed-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 Data</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-delete-selected-logs" onclick="deleteSelectedLogsConfirm()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+                  <i class="fa-solid fa-trash-can mr-1.5"></i>Hapus Terpilih (<span id="selected-logs-count">0</span>)
+                </button>
+                <span id="livefeed-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 Data</span>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-100">
                   <tr>
+                    <th class="px-3 py-3 w-10 text-center">
+                      <input type="checkbox" id="chk-select-all-logs" onchange="toggleSelectAllLogs(this.checked)" title="Pilih Semua" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                    </th>
                     <th class="px-4 py-3">Siswa</th>
                     <th class="px-4 py-3">Kelas</th>
                     <th class="px-4 py-3">Masuk</th>
@@ -698,7 +706,7 @@
                 </thead>
                 <tbody id="dashboard-livefeed-body" class="divide-y divide-slate-100">
                   <tr>
-                    <td colspan="6" class="px-4 py-8 text-center text-slate-400">Memuat data...</td>
+                    <td colspan="7" class="px-4 py-8 text-center text-slate-400">Memuat data...</td>
                   </tr>
                 </tbody>
               </table>
@@ -2308,20 +2316,36 @@
     });
   }
 
-  function renderDashboardLiveFeed(feed) {
-    const tbody = document.getElementById('dashboard-livefeed-body');
-    document.getElementById('livefeed-badge').textContent = `${feed.length} Data`;
+  let dashboardFeedList = [];
+  let selectedLogIds = new Set();
 
-    if (feed.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Belum ada data absensi hari ini.</td></tr>';
+  function renderDashboardLiveFeed(feed) {
+    dashboardFeedList = Array.isArray(feed) ? feed : [];
+    // Bersihkan ID terpilih yang sudah tidak ada di feed
+    const activeIds = new Set(dashboardFeedList.map((x) => x.idLog));
+    selectedLogIds.forEach((id) => {
+      if (!activeIds.has(id)) selectedLogIds.delete(id);
+    });
+
+    const tbody = document.getElementById('dashboard-livefeed-body');
+    document.getElementById('livefeed-badge').textContent = `${dashboardFeedList.length} Data`;
+
+    if (dashboardFeedList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">Belum ada data absensi hari ini.</td></tr>';
+      updateBulkDeleteLogsUI();
       return;
     }
 
-    tbody.innerHTML = feed
+    tbody.innerHTML = dashboardFeedList
       .map((r) => {
         const badge = getKeteranganBadge(r.keterangan, r.statusMasuk);
+        const idEsc = escHtml(r.idLog);
+        const isChecked = selectedLogIds.has(r.idLog) ? 'checked' : '';
         return `
-          <tr class="hover:bg-slate-50/70">
+          <tr class="hover:bg-slate-50/70 ${isChecked ? 'bg-rose-50/40' : ''}">
+            <td class="px-3 py-3 text-center">
+              <input type="checkbox" data-idlog="${idEsc}" ${isChecked} onchange="toggleLogRowSelection('${idEsc}', this.checked)" class="log-row-chk rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+            </td>
             <td class="px-4 py-3">
               <div class="font-bold text-slate-900">${escHtml(r.nama)}</div>
               <div class="text-[11px] text-slate-400 font-mono">${escHtml(r.nisn)}</div>
@@ -2335,6 +2359,78 @@
         `;
       })
       .join('');
+    updateBulkDeleteLogsUI();
+  }
+
+  function toggleLogRowSelection(idLog, checked) {
+    if (checked) selectedLogIds.add(idLog);
+    else selectedLogIds.delete(idLog);
+    renderDashboardLiveFeed(dashboardFeedList);
+  }
+
+  function toggleSelectAllLogs(checked) {
+    dashboardFeedList.forEach((r) => {
+      if (r.idLog) {
+        if (checked) selectedLogIds.add(r.idLog);
+        else selectedLogIds.delete(r.idLog);
+      }
+    });
+    renderDashboardLiveFeed(dashboardFeedList);
+  }
+
+  function updateBulkDeleteLogsUI() {
+    const btn = document.getElementById('btn-delete-selected-logs');
+    const countSpan = document.getElementById('selected-logs-count');
+    const selectAllChk = document.getElementById('chk-select-all-logs');
+    const count = selectedLogIds.size;
+
+    if (countSpan) countSpan.textContent = count;
+    if (btn) btn.classList.toggle('hidden', count === 0);
+
+    if (selectAllChk) {
+      selectAllChk.checked =
+        dashboardFeedList.length > 0 &&
+        dashboardFeedList.every((r) => selectedLogIds.has(r.idLog));
+    }
+  }
+
+  async function deleteSelectedLogsConfirm() {
+    const list = Array.from(selectedLogIds);
+    if (list.length === 0) return;
+
+    const confirm = await Swal.fire({
+      title: `Hapus ${list.length} Aktivitas Absensi?`,
+      html: `Anda akan menghapus <b>${list.length}</b> catatan absensi hari ini secara permanen dari Spreadsheet.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#e11d48',
+      confirmButtonText: `Ya, Hapus (${list.length})`,
+      cancelButtonText: 'Batal'
+    });
+    if (!confirm.isConfirmed) return;
+
+    showLoader(`Menghapus ${list.length} aktivitas absensi...`);
+    try {
+      const res = await runGas('deleteAttendanceLogsBulk', APP_STATE.adminPin, list);
+      if (res && res.success) {
+        // Sinkronkan juga daftar scan terbaru di halaman scanner
+        const deletedNisns = new Set(
+          dashboardFeedList.filter((r) => selectedLogIds.has(r.idLog)).map((r) => r.nisn)
+        );
+        APP_STATE.recentScans = APP_STATE.recentScans.filter((s) => !deletedNisns.has(s.nisn));
+        renderRecentScans();
+
+        selectedLogIds.clear();
+        toast('success', res.message);
+        await loadDashboard();
+      } else {
+        Swal.fire('Gagal', (res && res.message) || 'Gagal menghapus aktivitas absensi.', 'error');
+      }
+    } catch (err) {
+      Swal.fire('Error', err.message, 'error');
+    } finally {
+      hideLoader();
+    }
   }
 
   function getKeteranganBadge(ket, statusMasuk) {
