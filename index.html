@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MTS AL BARIDJI - Sistem Absensi QR & Telegram</title>
+  <title>
+    MTS AL BARIDJI - Sistem Absensi QR & Telegram
+  </title>
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL" />
 
   <!-- Preconnect & Non-Blocking Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    media="print" onload="this.media='all'" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,8 +39,11 @@
   </script>
 
   <!-- Font Awesome 6 (Non-blocking) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print"
+    onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </noscript>
 
   <!-- Libraries (defer agar tidak memblokir loading halaman di Chrome/HP) -->
   <script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -70,13 +78,16 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: #f1f5f9;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 9999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
   }
@@ -96,6 +107,7 @@
   .card-hover {
     transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
   }
+
   .card-hover:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
@@ -105,11 +117,13 @@
   .nav-item {
     transition: all 0.2s ease;
   }
+
   .nav-item.active {
     background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
     color: #ffffff !important;
     box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
   }
+
   .nav-item.active i {
     color: #ffffff !important;
   }
@@ -118,9 +132,11 @@
     transition: all 0.2s ease;
     color: #64748b;
   }
+
   .bottom-nav-item.active {
     color: #4f46e5;
   }
+
   .bottom-nav-item.active .bottom-nav-pill {
     background: #eef2ff;
     color: #4f46e5;
@@ -131,6 +147,7 @@
     display: none;
     animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
   .spa-view.active {
     display: block;
   }
@@ -140,6 +157,7 @@
       opacity: 0;
       transform: translateY(10px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -154,13 +172,20 @@
     overflow: hidden;
     background: #0f172a;
   }
+
   #qr-reader video {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 260px;
+    display: block !important;
     border-radius: 0.75rem;
     object-fit: cover;
   }
+
   #qr-reader__scan_region {
     min-height: 260px;
   }
+
   #qr-reader__dashboard {
     display: none !important;
   }
@@ -170,13 +195,16 @@
     0% {
       box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
     }
+
     70% {
       box-shadow: 0 0 0 14px rgba(79, 70, 229, 0);
     }
+
     100% {
       box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
     }
   }
+
   .pulse-ring {
     animation: pulseRing 2s infinite;
   }
@@ -187,11 +215,13 @@
       opacity: 0;
       transform: scale(0.92) translateY(12px);
     }
+
     100% {
       opacity: 1;
       transform: scale(1) translateY(0);
     }
   }
+
   .scan-result-pop {
     animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -205,6 +235,7 @@
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
   }
+
   @keyframes spin {
     to {
       transform: rotate(360deg);
@@ -227,12 +258,14 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
+
   .id-card-header {
     background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
     color: #ffffff;
     padding: 7px 8px;
     text-align: center;
   }
+
   .id-card-qr-box {
     display: inline-flex;
     align-items: center;
@@ -242,6 +275,7 @@
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
   }
+
   .id-card-qr-box img,
   .id-card-qr-box canvas {
     display: block;
@@ -311,12 +345,14 @@
       border-collapse: collapse;
       font-size: 11px;
     }
+
     .print-report-table th,
     .print-report-table td {
       border: 1px solid #334155;
       padding: 5px 6px;
       text-align: left;
     }
+
     .print-report-table th {
       background: #e2e8f0 !important;
       font-weight: 700;
@@ -324,13 +360,15 @@
     }
   }
 </style>
-
 </head>
+
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- GLOBAL LOADING OVERLAY -->
-  <div id="global-loader" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl px-7 py-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-100 max-w-xs text-center">
+  <div id="global-loader"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-2xl px-7 py-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-100 max-w-xs text-center">
       <div class="loader-spin"></div>
       <p id="loader-text" class="text-sm font-semibold text-slate-700">Memproses data...</p>
     </div>
@@ -343,17 +381,24 @@
   <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
 
     <!-- ==================== DESKTOP SIDEBAR ==================== -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 shadow-sm z-30">
+    <aside
+      class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 shadow-sm z-30">
       <!-- Brand Header -->
       <div class="p-5 border-b border-slate-100">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden shrink-0 p-1">
-            <img id="sidebar-school-logo" src="https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL" alt="Logo Madrasah" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+          <div
+            class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden shrink-0 p-1">
+            <img id="sidebar-school-logo" src="https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL"
+              alt="Logo Madrasah" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
             <i class="fa-solid fa-qrcode text-xl text-indigo-600 hidden"></i>
           </div>
           <div class="min-w-0">
-            <h1 id="sidebar-school-name" class="font-extrabold text-sm text-slate-900 truncate">MTS AL BARIDJI</h1>
-            <p id="sidebar-school-meta" class="text-[11px] text-slate-500 truncate mt-0.5">NPSN: 69928101 &bull; NSM: 121232110064</p>
+            <h1 id="sidebar-school-name" class="font-extrabold text-sm text-slate-900 truncate">
+              MTS AL BARIDJI
+            </h1>
+            <p id="sidebar-school-meta" class="text-[11px] text-slate-500 truncate mt-0.5">NPSN: 69928101 &bull; NSM:
+              121232110064</p>
           </div>
         </div>
       </div>
@@ -362,31 +407,37 @@
       <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
         <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Menu Utama</p>
 
-        <button onclick="navigateTo('scanner')" data-nav="scanner" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+        <button onclick="navigateTo('scanner')" data-nav="scanner"
+          class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
           <i class="fa-solid fa-camera w-5 text-center text-indigo-500"></i>
           <span>Scanner Kiosk</span>
-          <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">LIVE</span>
+          <span
+            class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">LIVE</span>
         </button>
 
-        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard"
+          class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
           <i class="fa-solid fa-chart-pie w-5 text-center text-violet-500"></i>
           <span>Dashboard Analitik</span>
           <i class="fa-solid fa-lock text-xs ml-auto text-slate-300 admin-lock-icon"></i>
         </button>
 
-        <button onclick="navigateTo('students')" data-nav="students" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+        <button onclick="navigateTo('students')" data-nav="students"
+          class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
           <i class="fa-solid fa-users w-5 text-center text-sky-500"></i>
           <span>Data Siswa & Kartu QR</span>
           <i class="fa-solid fa-lock text-xs ml-auto text-slate-300 admin-lock-icon"></i>
         </button>
 
-        <button onclick="navigateTo('reports')" data-nav="reports" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+        <button onclick="navigateTo('reports')" data-nav="reports"
+          class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
           <i class="fa-solid fa-clipboard-list w-5 text-center text-emerald-500"></i>
           <span>Manual & Rekap</span>
           <i class="fa-solid fa-lock text-xs ml-auto text-slate-300 admin-lock-icon"></i>
         </button>
 
-        <button onclick="navigateTo('settings')" data-nav="settings" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+        <button onclick="navigateTo('settings')" data-nav="settings"
+          class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
           <i class="fa-solid fa-sliders w-5 text-center text-amber-500"></i>
           <span>Pengaturan Sistem</span>
           <i class="fa-solid fa-lock text-xs ml-auto text-slate-300 admin-lock-icon"></i>
@@ -397,7 +448,8 @@
       <div class="p-4 border-t border-slate-100 bg-slate-50/70">
         <div id="sidebar-admin-status" class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="admin-avatar-dot" class="w-9 h-9 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0">
+            <div id="admin-avatar-dot"
+              class="w-9 h-9 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0">
               <i class="fa-solid fa-user-shield"></i>
             </div>
             <div class="min-w-0">
@@ -405,7 +457,8 @@
               <p id="admin-sub-label" class="text-[11px] text-slate-500 truncate">Akses Scanner Kiosk</p>
             </div>
           </div>
-          <button id="btn-admin-auth" onclick="toggleAdminAuth()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          <button id="btn-admin-auth" onclick="toggleAdminAuth()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
             Login
           </button>
         </div>
@@ -413,18 +466,25 @@
     </aside>
 
     <!-- ==================== MOBILE TOP BAR ==================== -->
-    <header class="lg:hidden sticky top-0 z-30 glass-panel border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <header
+      class="lg:hidden sticky top-0 z-30 glass-panel border-b border-slate-200 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden shrink-0 p-0.5">
-          <img id="mobile-school-logo" src="https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL" alt="Logo Madrasah" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+        <div
+          class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden shrink-0 p-0.5">
+          <img id="mobile-school-logo" src="https://lh3.googleusercontent.com/d/11hT1mAeqd-3YaMwnvks9VlvgHCgD9FOL"
+            alt="Logo Madrasah" class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
           <i class="fa-solid fa-qrcode text-indigo-600 hidden"></i>
         </div>
         <div class="min-w-0">
-          <h1 id="mobile-school-name" class="font-extrabold text-sm text-slate-900 truncate">MTS AL BARIDJI</h1>
+          <h1 id="mobile-school-name" class="font-extrabold text-sm text-slate-900 truncate">
+            MTS AL BARIDJI
+          </h1>
           <p id="mobile-clock" class="text-[11px] font-medium text-indigo-600">--:--:--</p>
         </div>
       </div>
-      <button id="btn-mobile-auth" onclick="toggleAdminAuth()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+      <button id="btn-mobile-auth" onclick="toggleAdminAuth()"
+        class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
         <i class="fa-solid fa-lock mr-1"></i>Admin
       </button>
     </header>
@@ -438,21 +498,26 @@
              ================================================================ -->
         <section id="view-scanner" class="spa-view active space-y-6">
           <!-- Hero Clock Banner -->
-          <div class="gradient-hero rounded-2xl p-5 sm:p-6 text-white shadow-lg shadow-indigo-500/20 relative overflow-hidden">
+          <div
+            class="gradient-hero rounded-2xl p-5 sm:p-6 text-white shadow-lg shadow-indigo-500/20 relative overflow-hidden">
             <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
             <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm mb-2">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm mb-2">
                   <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
                   Kiosk Absensi Real-Time
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Scan QR Code Kartu Pelajar</h2>
                 <p id="scanner-schedule-info" class="text-xs sm:text-sm text-indigo-100 mt-1">
-                  Batas Masuk: <strong id="info-jam-masuk">07:15</strong> &bull; Pulang Minimal: <strong id="info-jam-pulang">14:00</strong>
+                  Batas Masuk: <strong id="info-jam-masuk">07:15</strong> &bull; Pulang Minimal: <strong
+                    id="info-jam-pulang">14:00</strong>
                 </p>
               </div>
-              <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-left sm:text-right border border-white/20">
-                <div id="live-clock-time" class="text-2xl sm:text-3xl font-extrabold tracking-wider tabular-nums">00:00:00</div>
+              <div
+                class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-left sm:text-right border border-white/20">
+                <div id="live-clock-time" class="text-2xl sm:text-3xl font-extrabold tracking-wider tabular-nums">
+                  00:00:00</div>
                 <div id="live-clock-date" class="text-xs text-indigo-100 font-medium mt-0.5">Memuat tanggal...</div>
               </div>
             </div>
@@ -475,10 +540,12 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
-                    <button id="btn-start-cam" onclick="startQrScanner()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+                    <button id="btn-start-cam" onclick="startQrScanner()"
+                      class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
                       <i class="fa-solid fa-play mr-1.5"></i>Aktifkan Kamera
                     </button>
-                    <button id="btn-stop-cam" onclick="stopQrScanner()" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
+                    <button id="btn-stop-cam" onclick="stopQrScanner()"
+                      class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
                       <i class="fa-solid fa-stop mr-1.5"></i>Matikan
                     </button>
                   </div>
@@ -486,42 +553,51 @@
 
                 <!-- Notif Loading & Hasil Scan Instan (Tepat di atas Balik Kamera) -->
                 <div id="scan-result-container" class="mb-3">
-                  <div id="scan-result-empty" class="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-left">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0">
+                  <div id="scan-result-empty"
+                    class="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-left">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0">
                       <i class="fa-solid fa-user-check text-sm"></i>
                     </div>
                     <div class="min-w-0">
                       <p class="font-bold text-slate-700 text-xs">Menunggu Scan Siswa...</p>
-                      <p class="text-[11px] text-slate-400 truncate">Status loading & hasil scan ceklis hijau tampil di sini.</p>
+                      <p class="text-[11px] text-slate-400 truncate">Status loading & hasil scan ceklis hijau tampil di
+                        sini.</p>
                     </div>
                   </div>
                   <div id="scan-result-card" class="hidden"></div>
                 </div>
 
                 <!-- Mode Kamera Bawaan HP (Belakang / Depan) -->
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <div
+                  class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                   <span id="camera-mode-label" class="text-xs font-bold text-slate-700">
                     <i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP
                   </span>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+                    <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()"
+                      class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
                       <i class="fa-solid fa-magnifying-glass-plus mr-1 text-indigo-600"></i>1.5x
                     </button>
-                    <button type="button" onclick="toggleCameraFacing()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
+                    <button type="button" onclick="toggleCameraFacing()"
+                      class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
                       <i class="fa-solid fa-camera-rotate mr-1"></i>Balik Kamera
                     </button>
                   </div>
                 </div>
 
                 <!-- QR Reader Viewport -->
-                <div class="relative rounded-2xl overflow-hidden bg-slate-900 min-h-[260px] flex items-center justify-center">
+                <div
+                  class="relative rounded-2xl overflow-hidden bg-slate-900 min-h-[260px] flex items-center justify-center">
                   <div id="qr-reader" class="w-full"></div>
-                  <div id="camera-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 p-6 text-center">
+                  <div id="camera-placeholder"
+                    class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 p-6 text-center">
                     <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mb-3 pulse-ring">
                       <i class="fa-solid fa-qrcode text-3xl text-indigo-400"></i>
                     </div>
                     <p class="text-sm font-semibold text-slate-200">Kamera Belum Aktif</p>
-                    <p class="text-xs text-slate-400 mt-1 max-w-xs">Klik tombol <strong>Aktifkan Kamera</strong> di atas, atau langsung scan menggunakan USB Barcode/QR Scanner di bawah.</p>
+                    <p class="text-xs text-slate-400 mt-1 max-w-xs">Klik tombol <strong>Aktifkan Kamera</strong> di
+                      atas, atau langsung scan menggunakan USB Barcode/QR Scanner di bawah.</p>
                   </div>
                 </div>
               </div>
@@ -539,7 +615,8 @@
                     </div>
                   </div>
                   <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
-                    <input type="checkbox" id="chk-usb-autofocus" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                    <input type="checkbox" id="chk-usb-autofocus"
+                      class="rounded text-indigo-600 focus:ring-indigo-500" />
                     Auto-Focus USB
                   </label>
                 </div>
@@ -547,15 +624,12 @@
                 <form onsubmit="handleManualNisnSubmit(event)" class="flex gap-2">
                   <div class="relative flex-1">
                     <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input
-                      type="text"
-                      id="input-nisn-scan"
-                      autocomplete="off"
+                    <input type="text" id="input-nisn-scan" autocomplete="off"
                       placeholder="Scan QR USB atau ketik NISN lalu Enter..."
-                      class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
+                      class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
-                  <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0">
+                  <button type="submit"
+                    class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition shrink-0">
                     <i class="fa-solid fa-paper-plane mr-1.5"></i>Absen
                   </button>
                 </form>
@@ -571,7 +645,8 @@
                     <i class="fa-solid fa-bolt text-amber-500"></i>
                     Scan Terbaru Hari Ini
                   </h3>
-                  <span id="recent-scan-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0</span>
+                  <span id="recent-scan-count"
+                    class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0</span>
                 </div>
                 <div id="recent-scans-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
                   <p class="text-xs text-slate-400 text-center py-6">Belum ada aktivitas scan hari ini.</p>
@@ -590,7 +665,8 @@
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dashboard Analitik Kehadiran</h2>
               <p class="text-xs sm:text-sm text-slate-500">Ringkasan statistik kehadiran siswa secara real-time</p>
             </div>
-            <button onclick="loadDashboard()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold shadow-sm transition">
+            <button onclick="loadDashboard()"
+              class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold shadow-sm transition">
               <i class="fa-solid fa-arrows-rotate mr-1.5 text-indigo-600"></i>Refresh Data
             </button>
           </div>
@@ -641,7 +717,8 @@
               <p class="text-[11px] text-slate-400 mt-1">Tercatat manual</p>
             </div>
 
-            <div class="card-hover col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div
+              class="card-hover col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold text-slate-500">Belum Hadir</span>
                 <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -683,10 +760,12 @@
                 Live Feed Aktivitas Absensi Hari Ini
               </h3>
               <div class="flex items-center gap-2">
-                <button id="btn-delete-selected-logs" onclick="deleteSelectedLogsConfirm()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+                <button id="btn-delete-selected-logs" onclick="deleteSelectedLogsConfirm()"
+                  class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
                   <i class="fa-solid fa-trash-can mr-1.5"></i>Hapus Terpilih (<span id="selected-logs-count">0</span>)
                 </button>
-                <span id="livefeed-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 Data</span>
+                <span id="livefeed-badge"
+                  class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 Data</span>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -694,7 +773,9 @@
                 <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-100">
                   <tr>
                     <th class="px-3 py-3 w-10 text-center">
-                      <input type="checkbox" id="chk-select-all-logs" onchange="toggleSelectAllLogs(this.checked)" title="Pilih Semua" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                      <input type="checkbox" id="chk-select-all-logs" onchange="toggleSelectAllLogs(this.checked)"
+                        title="Pilih Semua"
+                        class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
                     </th>
                     <th class="px-4 py-3">Siswa</th>
                     <th class="px-4 py-3">Kelas</th>
@@ -721,19 +802,24 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Manajemen Data Siswa & Kartu QR</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Kelola master siswa, uji koneksi Telegram orang tua, dan cetak kartu pelajar QR</p>
+              <p class="text-xs sm:text-sm text-slate-500">Kelola master siswa, uji koneksi Telegram orang tua, dan
+                cetak kartu pelajar QR</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="openStudentModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              <button onclick="openStudentModal()"
+                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-plus mr-1.5"></i>Tambah Siswa
               </button>
-              <button onclick="openImportModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              <button onclick="openImportModal()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-file-import mr-1.5"></i>Import Massal
               </button>
-              <button onclick="openBulkIdCardModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
+              <button onclick="openBulkIdCardModal()"
+                class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-id-card mr-1.5"></i>Cetak Kartu QR
               </button>
-              <button id="btn-delete-selected" onclick="deleteSelectedStudentsConfirm()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+              <button id="btn-delete-selected" onclick="deleteSelectedStudentsConfirm()"
+                class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-trash-can mr-1.5"></i>Hapus Terpilih (<span id="selected-students-count">0</span>)
               </button>
             </div>
@@ -742,19 +828,18 @@
           <!-- Search & Filter Bar -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input
-                type="text"
-                id="student-search"
-                oninput="renderStudentsTable()"
+              <i
+                class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="student-search" oninput="renderStudentsTable()"
                 placeholder="Cari NISN, Nama Siswa, atau Nama Ortu..."
-                class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
+                class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
-            <select id="student-class-filter" onchange="renderStudentsTable()" class="sm:w-48 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="student-class-filter" onchange="renderStudentsTable()"
+              class="sm:w-48 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="">Semua Kelas</option>
             </select>
-            <button onclick="loadStudents(true)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold">
+            <button onclick="loadStudents(true)"
+              class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold">
               <i class="fa-solid fa-rotate"></i>
             </button>
           </div>
@@ -766,7 +851,9 @@
                 <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b border-slate-100">
                   <tr>
                     <th class="px-3 py-3 w-10 text-center">
-                      <input type="checkbox" id="chk-select-all-students" onchange="toggleSelectAllStudents(this.checked)" title="Pilih Semua" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                      <input type="checkbox" id="chk-select-all-students"
+                        onchange="toggleSelectAllStudents(this.checked)" title="Pilih Semua"
+                        class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
                     </th>
                     <th class="px-4 py-3">NISN</th>
                     <th class="px-4 py-3">Nama Lengkap</th>
@@ -784,7 +871,8 @@
                 </tbody>
               </table>
             </div>
-            <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <div
+              class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span id="students-count-info">Menampilkan 0 siswa</span>
             </div>
           </div>
@@ -796,33 +884,40 @@
         <section id="view-reports" class="spa-view space-y-5">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Absensi Manual & Rekapitulasi Laporan</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Input Sakit/Izin/Alpa per kelas dengan notif Telegram otomatis, serta Export Excel/CSV & Cetak Laporan</p>
+            <p class="text-xs sm:text-sm text-slate-500">Input Sakit/Izin/Alpa per kelas dengan notif Telegram otomatis,
+              serta Export Excel/CSV & Cetak Laporan</p>
           </div>
 
           <!-- Sub-tabs -->
           <div class="inline-flex p-1 bg-slate-200/70 rounded-xl">
-            <button id="tab-btn-manual" onclick="switchReportTab('manual')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">
+            <button id="tab-btn-manual" onclick="switchReportTab('manual')"
+              class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">
               <i class="fa-solid fa-pen-to-square mr-1.5"></i>Input Absen Manual
             </button>
-            <button id="tab-btn-rekap" onclick="switchReportTab('rekap')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            <button id="tab-btn-rekap" onclick="switchReportTab('rekap')"
+              class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
               <i class="fa-solid fa-file-excel mr-1.5"></i>Rekapitulasi & Export
             </button>
           </div>
 
           <!-- SUB-TAB 1: INPUT ABSEN MANUAL MASSAL -->
           <div id="subtab-manual" class="space-y-4">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div
+              class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Absensi</label>
-                <input type="date" id="manual-date" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="date" id="manual-date"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Pilih Kelas</label>
-                <select id="manual-class" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <select id="manual-class"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option value="">-- Pilih Kelas --</option>
                 </select>
               </div>
-              <button onclick="loadManualAttendanceList()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              <button onclick="loadManualAttendanceList()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-list-check mr-1.5"></i>Tampilkan Siswa
               </button>
             </div>
@@ -833,7 +928,8 @@
                   <i class="fa-brands fa-telegram text-sky-500 mr-1"></i>
                   Status <strong>Sakit / Izin / Alpa</strong> otomatis mengirim notifikasi Telegram ke orang tua.
                 </p>
-                <button onclick="submitManualAttendanceBulk()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                <button onclick="submitManualAttendanceBulk()"
+                  class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                   <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Absensi Manual
                 </button>
               </div>
@@ -849,7 +945,9 @@
                   </thead>
                   <tbody id="manual-table-body" class="divide-y divide-slate-100">
                     <tr>
-                      <td colspan="4" class="px-4 py-8 text-center text-slate-400">Pilih tanggal & kelas lalu klik <strong>Tampilkan Siswa</strong>.</td>
+                      <td colspan="4" class="px-4 py-8 text-center text-slate-400">Pilih tanggal & kelas lalu klik
+                        <strong>Tampilkan Siswa</strong>.
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -859,28 +957,34 @@
 
           <!-- SUB-TAB 2: REKAPITULASI & EXPORT -->
           <div id="subtab-rekap" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div
+              class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Dari Tanggal</label>
-                <input type="date" id="rekap-start" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold" />
+                <input type="date" id="rekap-start"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Sampai Tanggal</label>
-                <input type="date" id="rekap-end" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold" />
+                <input type="date" id="rekap-end"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Filter Kelas</label>
-                <select id="rekap-class" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+                <select id="rekap-class"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
                   <option value="">Semua Kelas</option>
                 </select>
               </div>
-              <button onclick="loadAttendanceReport()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              <button onclick="loadAttendanceReport()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                 <i class="fa-solid fa-filter mr-1.5"></i>Filter Laporan
               </button>
             </div>
 
             <!-- Summary Strip & Export Buttons -->
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div
+              class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div id="rekap-summary-pills" class="flex flex-wrap gap-2 text-xs font-bold">
                 <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Total: 0</span>
                 <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Hadir: 0</span>
@@ -890,13 +994,16 @@
                 <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700">Alpa: 0</span>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button onclick="exportReportExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                <button onclick="exportReportExcel()"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                   <i class="fa-solid fa-file-excel mr-1.5"></i>Excel (.xlsx)
                 </button>
-                <button onclick="exportReportCSV()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                <button onclick="exportReportCSV()"
+                  class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
                   <i class="fa-solid fa-file-csv mr-1.5"></i>CSV
                 </button>
-                <button onclick="printOfficialReport()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                <button onclick="printOfficialReport()"
+                  class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
                   <i class="fa-solid fa-print mr-1.5"></i>Cetak Laporan
                 </button>
               </div>
@@ -920,7 +1027,8 @@
                   </thead>
                   <tbody id="rekap-table-body" class="divide-y divide-slate-100">
                     <tr>
-                      <td colspan="8" class="px-4 py-8 text-center text-slate-400">Klik <strong>Filter Laporan</strong> untuk menampilkan data.</td>
+                      <td colspan="8" class="px-4 py-8 text-center text-slate-400">Klik <strong>Filter Laporan</strong>
+                        untuk menampilkan data.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -935,7 +1043,8 @@
         <section id="view-settings" class="spa-view space-y-6">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pengaturan Sistem & Bot Telegram</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Atur identitas sekolah, jadwal absensi, Bot Token Telegram, template pesan, dan PIN Admin</p>
+            <p class="text-xs sm:text-sm text-slate-500">Atur identitas sekolah, jadwal absensi, Bot Token Telegram,
+              template pesan, dan PIN Admin</p>
           </div>
 
           <form onsubmit="handleSaveSettings(event)" class="space-y-5">
@@ -948,33 +1057,40 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Nama Madrasah / Sekolah</label>
-                  <input type="text" id="set-nama-sekolah" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="text" id="set-nama-sekolah" required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">NPSN</label>
-                    <input type="text" id="set-npsn" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input type="text" id="set-npsn"
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">NSM</label>
-                    <input type="text" id="set-nsm" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input type="text" id="set-nsm"
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Lengkap Madrasah</label>
-                  <input type="text" id="set-alamat-sekolah" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="text" id="set-alamat-sekolah"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-bold text-slate-600 mb-1">URL Logo Madrasah</label>
-                  <input type="url" id="set-logo-sekolah" placeholder="https://lh3.googleusercontent.com/d/..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="url" id="set-logo-sekolah" placeholder="https://lh3.googleusercontent.com/d/..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Nama Kepala Madrasah</label>
-                  <input type="text" id="set-nama-kepsek" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="text" id="set-nama-kepsek"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">NIP Kepala Madrasah</label>
-                  <input type="text" id="set-nip-kepsek" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="text" id="set-nip-kepsek"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
               </div>
             </div>
@@ -989,16 +1105,20 @@
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Batas Jam Masuk (Terlambat)</label>
-                    <input type="time" id="set-jam-masuk" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input type="time" id="set-jam-masuk" required
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">Jam Pulang Minimal</label>
-                    <input type="time" id="set-jam-pulang" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input type="time" id="set-jam-pulang" required
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                 </div>
                 <div class="pt-2 border-t border-slate-100">
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Ubah PIN Admin (Kosongkan jika tidak diubah)</label>
-                  <input type="password" id="set-new-pin" minlength="4" placeholder="Minimal 4 karakter..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Ubah PIN Admin (Kosongkan jika tidak
+                    diubah)</label>
+                  <input type="password" id="set-new-pin" minlength="4" placeholder="Minimal 4 karakter..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 </div>
               </div>
 
@@ -1008,27 +1128,38 @@
                   Konfigurasi Bot Telegram
                 </h3>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Bot Token Telegram (dari @BotFather)</label>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Bot Token Telegram (dari
+                    @BotFather)</label>
                   <div class="flex gap-2">
-                    <input type="text" id="set-bot-token" placeholder="123456789:ABCdefGHIjklMNO..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <button type="button" onclick="testBotConnection()" class="px-3.5 py-2.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-bold shrink-0">
+                    <input type="text" id="set-bot-token" placeholder="123456789:ABCdefGHIjklMNO..."
+                      class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button type="button" onclick="testBotConnection()"
+                      class="px-3.5 py-2.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-bold shrink-0">
                       <i class="fa-solid fa-plug-circle-check mr-1"></i>Tes Bot
                     </button>
                   </div>
                 </div>
                 <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-2.5">
                   <div class="text-[11px] text-sky-900">
-                    <strong>Bot Interaktif Orang Tua:</strong> Tempel URL Proxy Cloudflare Worker (disarankan agar bebas antrian macet <code>302</code> GAS & respon &lt;2 detik) atau biarkan kosong untuk memakai URL <code>/exec</code> langsung.
+                    <strong>Bot Interaktif Orang Tua:</strong> Tempel URL Proxy Cloudflare Worker (disarankan agar bebas
+                    antrian macet <code>302</code> GAS & respon &lt;2 detik) atau biarkan kosong untuk memakai URL
+                    <code>/exec</code> langsung.
                   </div>
                   <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="url" id="set-webhook-url" value="https://tight-bush-9a2b.ace-ddc.workers.dev/" placeholder="Opsional: https://nama-worker.akun.workers.dev" class="flex-1 rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
-                    <button type="button" onclick="activateTelegramWebhook()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
+                    <input type="url" id="set-webhook-url" value="https://tight-bush-9a2b.ace-ddc.workers.dev/"
+                      placeholder="Opsional: https://nama-worker.akun.workers.dev"
+                      class="flex-1 rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                    <button type="button" onclick="activateTelegramWebhook()"
+                      class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
                       <i class="fa-solid fa-satellite-dish mr-1.5"></i>Aktifkan Webhook Bot
                     </button>
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  Placeholder template yang didukung: <code>{NAMA_SEKOLAH}</code>, <code>{NAMA_ORTU}</code>, <code>{NAMA_SISWA}</code>, <code>{NISN}</code>, <code>{KELAS}</code>, <code>{TANGGAL}</code>, <code>{JAM}</code>, <code>{STATUS}</code>. Mendukung tag HTML <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>.
+                  Placeholder template yang didukung: <code>{NAMA_SEKOLAH}</code>, <code>{NAMA_ORTU}</code>,
+                  <code>{NAMA_SISWA}</code>, <code>{NISN}</code>, <code>{KELAS}</code>, <code>{TANGGAL}</code>,
+                  <code>{JAM}</code>, <code>{STATUS}</code>. Mendukung tag HTML <code>&lt;b&gt;</code>,
+                  <code>&lt;i&gt;</code>, <code>&lt;code&gt;</code>.
                 </p>
               </div>
             </div>
@@ -1042,21 +1173,26 @@
               <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Template Absen Masuk</label>
-                  <textarea id="set-tpl-masuk" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  <textarea id="set-tpl-masuk" rows="6"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Template Absen Pulang</label>
-                  <textarea id="set-tpl-pulang" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  <textarea id="set-tpl-pulang" rows="6"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Template Absen Manual (Sakit/Izin/Alpa)</label>
-                  <textarea id="set-tpl-manual" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Template Absen Manual
+                    (Sakit/Izin/Alpa)</label>
+                  <textarea id="set-tpl-manual" rows="6"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
                 </div>
               </div>
             </div>
 
             <div class="flex justify-end">
-              <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
+              <button type="submit"
+                class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
                 <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan Semua Pengaturan
               </button>
             </div>
@@ -1069,31 +1205,36 @@
     <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-200 px-2 py-1.5 shadow-lg">
       <div class="grid grid-cols-5 gap-1">
-        <button onclick="navigateTo('scanner')" data-bnav="scanner" class="bottom-nav-item active flex flex-col items-center py-1 rounded-xl">
+        <button onclick="navigateTo('scanner')" data-bnav="scanner"
+          class="bottom-nav-item active flex flex-col items-center py-1 rounded-xl">
           <div class="bottom-nav-pill w-10 h-7 rounded-full flex items-center justify-center mb-0.5">
             <i class="fa-solid fa-qrcode text-sm"></i>
           </div>
           <span class="text-[10px] font-bold">Scan</span>
         </button>
-        <button onclick="navigateTo('dashboard')" data-bnav="dashboard" class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
+        <button onclick="navigateTo('dashboard')" data-bnav="dashboard"
+          class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
           <div class="bottom-nav-pill w-10 h-7 rounded-full flex items-center justify-center mb-0.5">
             <i class="fa-solid fa-chart-pie text-sm"></i>
           </div>
           <span class="text-[10px] font-bold">Dashboard</span>
         </button>
-        <button onclick="navigateTo('students')" data-bnav="students" class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
+        <button onclick="navigateTo('students')" data-bnav="students"
+          class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
           <div class="bottom-nav-pill w-10 h-7 rounded-full flex items-center justify-center mb-0.5">
             <i class="fa-solid fa-users text-sm"></i>
           </div>
           <span class="text-[10px] font-bold">Siswa</span>
         </button>
-        <button onclick="navigateTo('reports')" data-bnav="reports" class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
+        <button onclick="navigateTo('reports')" data-bnav="reports"
+          class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
           <div class="bottom-nav-pill w-10 h-7 rounded-full flex items-center justify-center mb-0.5">
             <i class="fa-solid fa-clipboard-list text-sm"></i>
           </div>
           <span class="text-[10px] font-bold">Rekap</span>
         </button>
-        <button onclick="navigateTo('settings')" data-bnav="settings" class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
+        <button onclick="navigateTo('settings')" data-bnav="settings"
+          class="bottom-nav-item flex flex-col items-center py-1 rounded-xl">
           <div class="bottom-nav-pill w-10 h-7 rounded-full flex items-center justify-center mb-0.5">
             <i class="fa-solid fa-sliders text-sm"></i>
           </div>
@@ -1108,65 +1249,72 @@
        ======================================================================== -->
 
   <!-- 1. MODAL LOGIN PIN ADMIN -->
-  <div id="modal-pin" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+  <div id="modal-pin"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-slate-100">
       <div class="text-center mb-5">
-        <div class="w-14 h-14 mx-auto rounded-2xl gradient-hero text-white flex items-center justify-center text-2xl shadow-md mb-3">
+        <div
+          class="w-14 h-14 mx-auto rounded-2xl gradient-hero text-white flex items-center justify-center text-2xl shadow-md mb-3">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
         <h3 class="font-extrabold text-lg text-slate-900">Akses Admin Diperlukan</h3>
         <p class="text-xs text-slate-500 mt-1">Masukkan PIN Admin untuk membuka menu manajemen (Default: 123456)</p>
       </div>
       <form onsubmit="handleAdminPinSubmit(event)" class="space-y-4">
-        <input
-          type="password"
-          id="input-admin-pin"
-          required
-          placeholder="Masukkan PIN Admin..."
-          class="w-full text-center tracking-widest text-lg font-bold px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
+        <input type="password" id="input-admin-pin" required placeholder="Masukkan PIN Admin..."
+          class="w-full text-center tracking-widest text-lg font-bold px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <div class="flex gap-2">
-          <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Masuk</button>
+          <button type="button" onclick="closeModal('modal-pin')"
+            class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Masuk</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- 2. MODAL TAMBAH / EDIT SISWA -->
-  <div id="modal-student" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-100">
+  <div id="modal-student"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div
+      class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-100">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
         <h3 id="modal-student-title" class="font-extrabold text-base text-slate-900">Tambah Siswa Baru</h3>
-        <button onclick="closeModal('modal-student')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button onclick="closeModal('modal-student')" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form onsubmit="handleSaveStudent(event)" class="space-y-3.5">
         <input type="hidden" id="stu-orig-nisn" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">NISN (ID QR Code) *</label>
-            <input type="text" id="stu-nisn" required placeholder="Contoh: 0081234567" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="text" id="stu-nisn" required placeholder="Contoh: 0081234567"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Kelas *</label>
-            <input type="text" id="stu-kelas" required placeholder="Contoh: X-IPA-1" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="text" id="stu-kelas" required placeholder="Contoh: X-IPA-1"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap Siswa *</label>
-          <input type="text" id="stu-nama" required placeholder="Nama lengkap sesuai absen" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="stu-nama" required placeholder="Nama lengkap sesuai absen"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Kelamin</label>
-            <select id="stu-jk" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+            <select id="stu-jk"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
               <option value="L">Laki-laki (L)</option>
               <option value="P">Perempuan (P)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Status Aktif</label>
-            <select id="stu-status" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+            <select id="stu-status"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
               <option value="Aktif">Aktif</option>
               <option value="Tidak Aktif">Tidak Aktif</option>
             </select>
@@ -1174,43 +1322,56 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nama Orang Tua / Wali</label>
-          <input type="text" id="stu-ortu" placeholder="Nama Bapak/Ibu" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="stu-ortu" placeholder="Nama Bapak/Ibu"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Chat ID Telegram Orang Tua</label>
           <div class="flex gap-2">
-            <input type="text" id="stu-chatid" placeholder="Contoh: 1234567890" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button type="button" onclick="testTelegramFromModal()" class="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-bold shrink-0">
+            <input type="text" id="stu-chatid" placeholder="Contoh: 1234567890"
+              class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" onclick="testTelegramFromModal()"
+              class="px-3 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-bold shrink-0">
               <i class="fa-brands fa-telegram mr-1"></i>Tes Kirim
             </button>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('modal-student')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Simpan Data</button>
+          <button type="button" onclick="closeModal('modal-student')"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Simpan
+            Data</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- 3. MODAL IMPORT MASSAL SISWA (TEMPLATE EXCEL) -->
-  <div id="modal-import" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-100 space-y-4">
+  <div id="modal-import"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div
+      class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-100 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="font-extrabold text-base text-slate-900">Import Massal Data Siswa via Excel</h3>
           <p class="text-xs text-slate-500">Unduh template Excel resmi, isi data siswa, lalu unggah kembali di sini</p>
         </div>
-        <button onclick="closeModal('modal-import')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button onclick="closeModal('modal-import')" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <!-- Langkah 1: Download Template Excel -->
-      <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div
+        class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p class="text-xs font-extrabold text-emerald-900">Langkah 1: Download Template Excel</p>
-          <p class="text-[11px] text-emerald-700 mt-0.5">Kolom: <code>NISN</code>, <code>Nama_Lengkap</code>, <code>Kelas</code>, <code>Jenis_Kelamin (L/P)</code>, <code>Nama_Ortu</code>, <code>Chat_ID_Telegram</code></p>
+          <p class="text-[11px] text-emerald-700 mt-0.5">Kolom: <code>NISN</code>, <code>Nama_Lengkap</code>,
+            <code>Kelas</code>, <code>Jenis_Kelamin (L/P)</code>, <code>Nama_Ortu</code>, <code>Chat_ID_Telegram</code>
+          </p>
         </div>
-        <button type="button" onclick="downloadStudentImportTemplate()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
+        <button type="button" onclick="downloadStudentImportTemplate()"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
           <i class="fa-solid fa-file-excel mr-1.5"></i>Download Template (.xlsx)
         </button>
       </div>
@@ -1218,13 +1379,16 @@
       <!-- Langkah 2: Upload File Excel -->
       <div>
         <p class="text-xs font-extrabold text-slate-700 mb-2">Langkah 2: Upload File Excel yang Sudah Diisi</p>
-        <label for="import-excel-file" class="flex flex-col items-center justify-center w-full border-2 border-dashed border-indigo-200 hover:border-indigo-400 bg-indigo-50/30 hover:bg-indigo-50/60 rounded-xl p-6 cursor-pointer transition text-center">
+        <label for="import-excel-file"
+          class="flex flex-col items-center justify-center w-full border-2 border-dashed border-indigo-200 hover:border-indigo-400 bg-indigo-50/30 hover:bg-indigo-50/60 rounded-xl p-6 cursor-pointer transition text-center">
           <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-2">
             <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
           </div>
-          <p id="import-file-label" class="text-xs font-bold text-slate-700">Klik untuk pilih file Excel (.xlsx / .xls / .csv)</p>
+          <p id="import-file-label" class="text-xs font-bold text-slate-700">Klik untuk pilih file Excel (.xlsx / .xls /
+            .csv)</p>
           <p class="text-[11px] text-slate-400 mt-1">Data akan dicek dan ditampilkan pratinjaunya sebelum disimpan</p>
-          <input id="import-excel-file" type="file" accept=".xlsx,.xls,.csv" onchange="handleImportExcelFile(event)" class="hidden" />
+          <input id="import-excel-file" type="file" accept=".xlsx,.xls,.csv" onchange="handleImportExcelFile(event)"
+            class="hidden" />
         </label>
       </div>
 
@@ -1247,8 +1411,10 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-        <button type="button" onclick="closeModal('modal-import')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
-        <button type="button" onclick="submitImportBulk()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+        <button type="button" onclick="closeModal('modal-import')"
+          class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+        <button type="button" onclick="submitImportBulk()"
+          class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
           <i class="fa-solid fa-upload mr-1.5"></i>Proses Import
         </button>
       </div>
@@ -1256,18 +1422,22 @@
   </div>
 
   <!-- 4. MODAL PREVIEW & CETAK KARTU PELAJAR QR -->
-  <div id="modal-idcard" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+  <div id="modal-idcard"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div
+      class="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="font-extrabold text-base text-slate-900">Generator Kartu Pelajar QR Code</h3>
           <p id="idcard-subtitle" class="text-xs text-slate-500">Siap cetak kertas A4/F4 atau unduh PNG</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <select id="idcard-class-select" onchange="renderIdCardPreviewByClass()" class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          <select id="idcard-class-select" onchange="renderIdCardPreviewByClass()"
+            class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
             <option value="">Semua Kelas</option>
           </select>
-          <button onclick="printIdCardsNow()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+          <button onclick="printIdCardsNow()"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
             <i class="fa-solid fa-print mr-1.5"></i>Cetak (A4/F4)
           </button>
           <button onclick="closeModal('modal-idcard')" class="p-2 text-slate-400 hover:text-slate-600">
@@ -1275,7 +1445,8 @@
           </button>
         </div>
       </div>
-      <div id="idcard-preview-grid" class="p-6 overflow-y-auto flex-1 bg-slate-100/70 flex flex-wrap justify-center gap-5"></div>
+      <div id="idcard-preview-grid"
+        class="p-6 overflow-y-auto flex-1 bg-slate-100/70 flex flex-wrap justify-center gap-5"></div>
     </div>
   </div>
 
@@ -1854,6 +2025,28 @@
     }
   }
 
+  function forceCleanupCameraDom_() {
+    try {
+      const vid = document.querySelector('#qr-reader video');
+      if (vid && vid.srcObject && typeof vid.srcObject.getTracks === 'function') {
+        vid.srcObject.getTracks().forEach((t) => {
+          try { t.stop(); } catch (e) {}
+        });
+        vid.srcObject = null;
+      }
+    } catch (e) {}
+    const readerEl = document.getElementById('qr-reader');
+    if (readerEl) readerEl.innerHTML = '';
+    html5QrCode = null;
+  }
+
+  function withTimeout_(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), ms))
+    ]);
+  }
+
   async function startQrScanner() {
     if (isCameraRunning || isCameraBusy) return;
     if (typeof Html5Qrcode === 'undefined') {
@@ -1866,16 +2059,15 @@
     if (btnStart) btnStart.disabled = true;
 
     try {
-      // Pastikan instance sebelumnya benar-benar berhenti sebelum start ulang
+      // Pastikan instance & stream lama benar-benar bersih sebelum start
       if (html5QrCode) {
         try {
           if (html5QrCode.isScanning) {
-            await html5QrCode.stop();
+            await withTimeout_(html5QrCode.stop(), 2500);
           }
-          await html5QrCode.clear();
+          await withTimeout_(html5QrCode.clear(), 1500);
         } catch (cleanupErr) {
-          // Buat ulang instance baru jika clear gagal
-          html5QrCode = null;
+          forceCleanupCameraDom_();
         }
       }
       if (!html5QrCode) {
@@ -1883,44 +2075,46 @@
       }
 
       document.getElementById('camera-placeholder').classList.add('hidden');
+      // Config standar kompatibel 100% dengan semua HP Android & iOS (tanpa videoConstraints yang bikin blank)
       const config = {
-        fps: 15,
-        qrbox: { width: 240, height: 240 },
-        aspectRatio: 1.0,
+        fps: 12,
+        qrbox: { width: 230, height: 230 },
         experimentalFeatures: {
           useBarCodeDetectorIfSupported: true
-        },
-        videoConstraints: {
-          facingMode: currentFacingMode,
-          width: { ideal: 720 },
-          height: { ideal: 720 },
-          focusMode: { ideal: 'continuous' }
         }
       };
 
       try {
-        await html5QrCode.start(
-          { facingMode: currentFacingMode },
-          config,
-          (decodedText) => {
-            onQrDetected(decodedText);
-          },
-          () => {}
+        await withTimeout_(
+          html5QrCode.start(
+            { facingMode: currentFacingMode },
+            config,
+            (decodedText) => {
+              onQrDetected(decodedText);
+            },
+            () => {}
+          ),
+          10000
         );
       } catch (exactErr) {
-        // Fallback ke kamera default perangkat (mis. webcam laptop yang tidak punya facingMode)
-        await html5QrCode.start(
-          { facingMode: 'user' },
-          { fps: 12, qrbox: { width: 230, height: 230 } },
-          (decodedText) => {
-            onQrDetected(decodedText);
-          },
-          () => {}
+        forceCleanupCameraDom_();
+        html5QrCode = new Html5Qrcode('qr-reader');
+        // Fallback ke kamera default perangkat (mis. webcam laptop)
+        await withTimeout_(
+          html5QrCode.start(
+            { facingMode: 'user' },
+            { fps: 12, qrbox: { width: 230, height: 230 } },
+            (decodedText) => {
+              onQrDetected(decodedText);
+            },
+            () => {}
+          ),
+          10000
         );
       }
 
       isCameraRunning = true;
-      applyCameraAutoFocus_();
+      setTimeout(() => applyCameraAutoFocus_(), 350);
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
       updateCameraModeLabel();
@@ -1971,9 +2165,9 @@
           } else if (caps.focusMode && caps.focusMode.includes('continuous')) {
             await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
           }
-        } catch (e) {}
+        } catch (e) { }
       };
-    } catch (e) {}
+    } catch (e) { }
   }
 
   async function cycleCameraZoom() {
@@ -1990,19 +2184,29 @@
   }
 
   async function stopQrScanner() {
-    if (isCameraBusy) return;
+    if (isCameraBusy) {
+      // Paksa reset jika tombol diklik saat kamera sebelumnya macet
+      forceCleanupCameraDom_();
+      isCameraRunning = false;
+      isCameraBusy = false;
+      document.getElementById('btn-start-cam').classList.remove('hidden');
+      document.getElementById('btn-stop-cam').classList.add('hidden');
+      document.getElementById('camera-placeholder').classList.remove('hidden');
+      return;
+    }
     isCameraBusy = true;
     try {
       if (html5QrCode) {
         try {
           if (html5QrCode.isScanning) {
-            await html5QrCode.stop();
+            await withTimeout_(html5QrCode.stop(), 2500);
           }
         } catch (e) {}
         try {
-          await html5QrCode.clear();
+          await withTimeout_(html5QrCode.clear(), 1500);
         } catch (e) {}
       }
+      forceCleanupCameraDom_();
     } finally {
       isCameraRunning = false;
       isCameraBusy = false;
@@ -2112,19 +2316,19 @@
 
     const theme = isSuccess
       ? {
-          bg: 'bg-emerald-50 border-emerald-200',
-          badge: 'bg-emerald-600 text-white',
-          icon: 'fa-circle-check text-emerald-600',
-          title: res.mode === 'PULANG' ? 'ABSEN PULANG BERHASIL' : 'ABSEN MASUK BERHASIL'
-        }
+        bg: 'bg-emerald-50 border-emerald-200',
+        badge: 'bg-emerald-600 text-white',
+        icon: 'fa-circle-check text-emerald-600',
+        title: res.mode === 'PULANG' ? 'ABSEN PULANG BERHASIL' : 'ABSEN MASUK BERHASIL'
+      }
       : isWarn
-      ? {
+        ? {
           bg: 'bg-amber-50 border-amber-200',
           badge: 'bg-amber-500 text-white',
           icon: 'fa-triangle-exclamation text-amber-500',
           title: res.success ? 'ABSEN TERLAMBAT' : 'PERHATIAN'
         }
-      : {
+        : {
           bg: 'bg-rose-50 border-rose-200',
           badge: 'bg-rose-600 text-white',
           icon: 'fa-circle-xmark text-rose-600',
@@ -2188,8 +2392,8 @@
         const badgeClass = isPulang
           ? 'bg-sky-50 text-sky-700'
           : item.statusMasuk === 'Terlambat'
-          ? 'bg-amber-50 text-amber-700'
-          : 'bg-emerald-50 text-emerald-700';
+            ? 'bg-amber-50 text-amber-700'
+            : 'bg-emerald-50 text-emerald-700';
         const statusText = isPulang ? 'Pulang' : item.statusMasuk || item.keterangan;
 
         return `
@@ -2552,11 +2756,10 @@
             <td class="px-4 py-3 font-semibold">${escHtml(s.kelas)}</td>
             <td class="px-4 py-3 text-slate-600">${escHtml(s.namaOrtu || '-')}</td>
             <td class="px-4 py-3">
-              ${
-                s.chatId
-                  ? `<span class="font-mono text-xs text-slate-700">${chatEsc}</span>`
-                  : '<span class="text-rose-500 text-[11px] font-semibold">Belum diisi</span>'
-              }
+              ${s.chatId
+            ? `<span class="font-mono text-xs text-slate-700">${chatEsc}</span>`
+            : '<span class="text-rose-500 text-[11px] font-semibold">Belum diisi</span>'
+          }
             </td>
             <td class="px-4 py-3">${activeBadge}</td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
@@ -3643,6 +3846,6 @@
     }
   }
 </script>
-
 </body>
+
 </html>
