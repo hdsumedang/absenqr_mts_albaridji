@@ -1,18 +1,29 @@
 {
+  "id": "/",
   "name": "MTS AL BARIDJI - Absensi QR & Telegram",
   "short_name": "Absensi Al Baridji",
-  "description": "Sistem Informasi Absensi Siswa Berbasis QR Code & Notifikasi Telegram MTs Al Baridji",
-  "start_url": "./index.html",
+  "description": "Sistem Informasi Absensi Siswa Berbasis QR Code dan Notifikasi Telegram MTs Al Baridji",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#4f46e5",
   "theme_color": "#4f46e5",
-  "orientation": "portrait",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["education", "utilities"],
   "icons": [
     {
-      "src": "icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
