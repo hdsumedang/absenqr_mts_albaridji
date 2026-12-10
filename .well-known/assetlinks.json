@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.hdmadrasah.absenqr.mtsalbaridji",
+        "sha256_cert_fingerprints": ["FA:E1:B2:F5:FB:BA:AA:23:E6:5E:58:FF:F8:7F:C4:AE:5A:7E:A3:C9:5F:8A:73:9A:0A:98:EC:26:7B:E4:7B:12"]
+      }
+    }]
