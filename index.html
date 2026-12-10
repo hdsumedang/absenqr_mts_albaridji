@@ -572,7 +572,7 @@
                 <div class="mb-3 flex items-center gap-2">
                   <select id="camera-select" onchange="switchSelectedCamera()"
                     class="flex-1 text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="">Pilih Kamera (Otomatis Belakang / Webcam)</option>
+                    <option value="">Otomatis Kamera Utama Belakang</option>
                   </select>
                   <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()" title="Zoom Kamera"
                     class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 hover:bg-slate-100 transition shrink-0">
@@ -2011,24 +2011,23 @@
   async function refreshCameraList() {
     const select = document.getElementById('camera-select');
     if (!select || typeof Html5Qrcode === 'undefined') return;
+    const prevValue = select.value;
     try {
       const devices = await Html5Qrcode.getCameras();
-      select.innerHTML = '';
-      if (!devices || devices.length === 0) {
-        select.innerHTML = '<option value="">Kamera tidak ditemukan</option>';
-        return;
+      select.innerHTML = '<option value="">Otomatis Kamera Utama Belakang</option>';
+      if (devices && devices.length > 0) {
+        devices.forEach((cam, idx) => {
+          const opt = document.createElement('option');
+          opt.value = cam.id;
+          opt.textContent = cam.label || `Kamera ${idx + 1}`;
+          select.appendChild(opt);
+        });
+        if (prevValue && devices.some((d) => d.id === prevValue)) {
+          select.value = prevValue;
+        }
       }
-      devices.forEach((cam, idx) => {
-        const opt = document.createElement('option');
-        opt.value = cam.id;
-        opt.textContent = cam.label || `Kamera ${idx + 1}`;
-        select.appendChild(opt);
-      });
-      // Prioritaskan kamera belakang (back / rear / environment)
-      const backCam = devices.find((d) => /back|rear|environment/i.test(d.label || ''));
-      if (backCam) select.value = backCam.id;
     } catch (err) {
-      select.innerHTML = '<option value="">Izinkan akses kamera di browser</option>';
+      select.innerHTML = '<option value="">Otomatis Kamera Utama Belakang</option>';
     }
   }
 
@@ -2083,27 +2082,39 @@
 
       const select = document.getElementById('camera-select');
       const cameraId = select ? select.value : '';
-      const cameraConfig = cameraId ? cameraId : { facingMode: 'environment' };
 
       document.getElementById('camera-placeholder').classList.add('hidden');
       const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1.333 };
+      const onSuccess = (decodedText) => onQrDetected(decodedText);
+      const onFail = () => {};
 
-      await withTimeout_(
-        html5QrCode.start(
-          cameraConfig,
-          config,
-          (decodedText) => {
-            onQrDetected(decodedText);
-          },
-          () => {}
-        ),
-        10000
-      );
+      const candidates = [];
+      if (cameraId) candidates.push(cameraId);
+      candidates.push({ facingMode: 'environment' });
+      candidates.push({ facingMode: 'user' });
+
+      let started = false;
+      let lastErr = null;
+      for (let i = 0; i < candidates.length; i++) {
+        try {
+          if (i > 0) {
+            forceCleanupCameraDom_();
+            html5QrCode = new Html5Qrcode('qr-reader');
+          }
+          await withTimeout_(html5QrCode.start(candidates[i], config, onSuccess, onFail), 10000);
+          started = true;
+          break;
+        } catch (errTry) {
+          lastErr = errTry;
+        }
+      }
+      if (!started) {
+        throw lastErr || new Error('Tidak ada kamera yang dapat dibuka.');
+      }
 
       isCameraRunning = true;
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
-      refreshCameraList();
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
