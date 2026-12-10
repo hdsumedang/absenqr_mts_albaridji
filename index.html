@@ -499,13 +499,18 @@
                 </div>
 
                 <!-- Mode Kamera Bawaan HP (Belakang / Depan) -->
-                <div class="mb-3 flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                   <span id="camera-mode-label" class="text-xs font-bold text-slate-700">
                     <i class="fa-solid fa-mobile-screen-button text-indigo-600 mr-1.5"></i>Mode: Kamera Belakang HP
                   </span>
-                  <button type="button" onclick="toggleCameraFacing()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
-                    <i class="fa-solid fa-camera-rotate mr-1"></i>Balik Kamera
-                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-cam-zoom" onclick="cycleCameraZoom()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+                      <i class="fa-solid fa-magnifying-glass-plus mr-1 text-indigo-600"></i>1.5x
+                    </button>
+                    <button type="button" onclick="toggleCameraFacing()" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition">
+                      <i class="fa-solid fa-camera-rotate mr-1"></i>Balik Kamera
+                    </button>
+                  </div>
                 </div>
 
                 <!-- QR Reader Viewport -->
@@ -1873,13 +1878,13 @@
       const config = {
         fps: 15,
         qrbox: { width: 240, height: 240 },
-        aspectRatio: 1.333,
+        aspectRatio: 1.0,
         experimentalFeatures: {
           useBarCodeDetectorIfSupported: true
         },
         videoConstraints: {
           facingMode: currentFacingMode,
-          width: { ideal: 1280 },
+          width: { ideal: 720 },
           height: { ideal: 720 },
           focusMode: { ideal: 'continuous' }
         }
@@ -1930,6 +1935,8 @@
     }
   }
 
+  let currentCameraZoom = 1.5;
+
   async function applyCameraAutoFocus_() {
     try {
       const video = document.querySelector('#qr-reader video');
@@ -1937,8 +1944,16 @@
       const track = video.srcObject.getVideoTracks()[0];
       if (!track || typeof track.getCapabilities !== 'function') return;
       const caps = track.getCapabilities();
+      const advanced = [];
       if (caps.focusMode && caps.focusMode.includes('continuous')) {
-        await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        advanced.push({ focusMode: 'continuous' });
+      }
+      if (caps.zoom && currentFacingMode === 'environment') {
+        const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, currentCameraZoom));
+        advanced.push({ zoom: z });
+      }
+      if (advanced.length > 0) {
+        await track.applyConstraints({ advanced });
       }
       // Ketuk area kamera untuk memicu fokus ulang instan
       video.onclick = async () => {
@@ -1951,6 +1966,19 @@
         } catch (e) {}
       };
     } catch (e) {}
+  }
+
+  async function cycleCameraZoom() {
+    const levels = [1.0, 1.5, 2.0];
+    const idx = levels.indexOf(currentCameraZoom);
+    currentCameraZoom = levels[(idx + 1) % levels.length];
+    const btn = document.getElementById('btn-cam-zoom');
+    if (btn) {
+      btn.innerHTML = `<i class="fa-solid fa-magnifying-glass-plus mr-1 text-indigo-600"></i>${currentCameraZoom}x`;
+    }
+    if (isCameraRunning) {
+      await applyCameraAutoFocus_();
+    }
   }
 
   async function stopQrScanner() {
