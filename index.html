@@ -1870,7 +1870,20 @@
       }
 
       document.getElementById('camera-placeholder').classList.add('hidden');
-      const config = { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1.333 };
+      const config = {
+        fps: 15,
+        qrbox: { width: 240, height: 240 },
+        aspectRatio: 1.333,
+        experimentalFeatures: {
+          useBarCodeDetectorIfSupported: true
+        },
+        videoConstraints: {
+          facingMode: currentFacingMode,
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          focusMode: { ideal: 'continuous' }
+        }
+      };
 
       try {
         await html5QrCode.start(
@@ -1885,7 +1898,7 @@
         // Fallback ke kamera default perangkat (mis. webcam laptop yang tidak punya facingMode)
         await html5QrCode.start(
           { facingMode: 'user' },
-          config,
+          { fps: 12, qrbox: { width: 230, height: 230 } },
           (decodedText) => {
             onQrDetected(decodedText);
           },
@@ -1894,6 +1907,7 @@
       }
 
       isCameraRunning = true;
+      applyCameraAutoFocus_();
       document.getElementById('btn-start-cam').classList.add('hidden');
       document.getElementById('btn-stop-cam').classList.remove('hidden');
       updateCameraModeLabel();
@@ -1914,6 +1928,29 @@
       isCameraBusy = false;
       if (btnStart) btnStart.disabled = false;
     }
+  }
+
+  async function applyCameraAutoFocus_() {
+    try {
+      const video = document.querySelector('#qr-reader video');
+      if (!video || !video.srcObject) return;
+      const track = video.srcObject.getVideoTracks()[0];
+      if (!track || typeof track.getCapabilities !== 'function') return;
+      const caps = track.getCapabilities();
+      if (caps.focusMode && caps.focusMode.includes('continuous')) {
+        await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+      }
+      // Ketuk area kamera untuk memicu fokus ulang instan
+      video.onclick = async () => {
+        try {
+          if (caps.focusMode && caps.focusMode.includes('single-shot')) {
+            await track.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
+          } else if (caps.focusMode && caps.focusMode.includes('continuous')) {
+            await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+          }
+        } catch (e) {}
+      };
+    } catch (e) {}
   }
 
   async function stopQrScanner() {
